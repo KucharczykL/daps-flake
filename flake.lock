@@ -3,17 +3,17 @@
     "daps-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1788507703,
-        "narHash": "sha256-MpFUl+8hSQEYl9jTgFZVhdxnEDrQ+fa8zs1czCyjxDs=",
-        "owner": "KucharczykL",
+        "lastModified": 1795710883,
+        "narHash": "sha256-ipwDcZsev/5NnP1anh1/IocK8nDwMNodrWdwrvAB85s=",
+        "owner": "openSUSE",
         "repo": "daps",
-        "rev": "8473f6acdf7cd7ccb8fecafa20fceefa22b2cc5a",
+        "rev": "c00d2c59d5f60c4f487d51c2aa1d4cbfe1f5394a",
         "type": "github"
       },
       "original": {
-        "owner": "KucharczykL",
+        "owner": "openSUSE",
         "repo": "daps",
-        "rev": "8473f6acdf7cd7ccb8fecafa20fceefa22b2cc5a",
+        "rev": "c00d2c59d5f60c4f487d51c2aa1d4cbfe1f5394a",
         "type": "github"
       }
     },
