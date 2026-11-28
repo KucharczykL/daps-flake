@@ -59,6 +59,10 @@ Building unmodified upstream DAPS within the offline, read-only Nix build sandbo
 * **Challenge**: The autoconf install-directory assignments in `Makefile.am` / `Makefile.in` (see item 2) are formatted inconsistently across upstream releases — sometimes column-aligned (`dapsconfdir    = @sysconfdir@/daps`), sometimes single-spaced. Exact-string `substituteInPlace` calls therefore silently stop matching on a version bump, and `make install` regresses to writing into `/etc`.
 * **Solution**: We match on the variable name with a `sed -E` expression that tolerates any spacing, then `grep` for any surviving `@sysconfdir@`-style assignment and fail the build loudly if one remains, so a future upstream rename cannot degrade into a silent no-op.
 
+### 13. `jing-trang` Fails to Find `javac`
+* **Challenge**: Since nixpkgs builds `ant` from source, its launcher runs the JVM of the JDK 8 *JRE*, so building `jing-trang` fails with `Unable to find a javac compiler` ([NixOS/nixpkgs#593503](https://github.com/NixOS/nixpkgs/pull/593503)).
+* **Solution**: The flake overrides `jing-trang` to set `JAVACMD` to the JDK's `java`. Remove the override once the upstream fix reaches the pinned nixpkgs.
+
 ---
 
 ## Packaging & Feature Toggles

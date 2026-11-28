@@ -5,7 +5,8 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
     daps-src = {
-      url = "github:KucharczykL/daps/8473f6acdf7cd7ccb8fecafa20fceefa22b2cc5a";
+      # 4.0.beta19
+      url = "github:openSUSE/daps/c00d2c59d5f60c4f487d51c2aa1d4cbfe1f5394a";
       flake = false;
     };
     suse-xsl = {
@@ -36,6 +37,14 @@
         pythonEnv = pkgs.python3.withPackages (ps: with ps; [
           lxml
         ]);
+
+        # nixpkgs' source-built ant runs the JDK 8 *JRE* JVM, which cannot find
+        # javac (NixOS/nixpkgs#593503). Drop this once that fix is in nixpkgs.
+        jing-trang = pkgs.jing-trang.overrideAttrs (old: {
+          env = old.env // {
+            JAVACMD = "${pkgs.jdk8_headless.home}/bin/java";
+          };
+        });
 
         suse-xsl-stylesheets = pkgs.stdenv.mkDerivation {
           pname = "suse-xsl-stylesheets";
@@ -119,7 +128,7 @@
           src = geekodoc-src;
           nativeBuildInputs = [
             pkgs.util-linux
-            pkgs.jing-trang
+            jing-trang
             pkgs.python3Packages.rnginline
             pkgs.libxml2
             pkgs.bash
@@ -203,7 +212,7 @@
         in
         pkgs.stdenv.mkDerivation rec {
           pname = "daps";
-          version = "4.0.beta15";
+          version = "4.0.beta19";
 
           src = daps-src;
 
@@ -249,8 +258,6 @@
             # lxml >= 5 resolves only internal entities by default, so an external
             # parameter entity (%entities; in a DOCTYPE) stays undeclared and every
             # entity it defines fails the well-formedness and table checks.
-            substituteInPlace libexec/daps-xmlwellformed \
-              --replace-fail 'etree.XMLParser(collect_ids=False)' 'etree.XMLParser(collect_ids=False, resolve_entities=True)'
             substituteInPlace libexec/validate-tables.py \
               --replace-fail 'etree.XMLParser(load_dtd=True, huge_tree=True)' 'etree.XMLParser(load_dtd=True, huge_tree=True, resolve_entities=True)'
 
